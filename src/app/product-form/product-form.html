@@ -1,0 +1,118 @@
+<div class="page">
+  <div class="layout">
+    <main class="main">
+      <div class="card">
+        <form class="form" [formGroup]="form">
+          <div class="form-grid">
+            <div class="field">
+              <label class="label" for="name">Nombre completo</label>
+              <input class="input" type="text" formControlName="name" />
+              <p class="text-error" *ngIf="form.get('name')?.invalid && form.get('name')?.touched">
+                Campo requerido
+              </p>
+            </div>
+
+            <div class="field">
+              <label class="label" for="ci">Número de cédula</label>
+              <input class="input" type="text" formControlName="ci" value="ci" />
+              <p class="text-error" *ngIf="form.get('ci')?.invalid && form.get('ci')?.touched">
+                Campo requerido
+              </p>
+            </div>
+
+            <div class="field">
+              <label class="label" for="email">Correo electrónico</label>
+              <input class="input" type="email" formControlName="email" value="email" />
+              <p
+                class="text-error"
+                *ngIf="form.get('email')?.invalid && form.get('email')?.touched"
+              >
+                Campo requerido
+              </p>
+            </div>
+
+            <div class="field">
+              <label class="label" for="bornDate">Fecha de nacimiento</label>
+              <input class="input" type="date" formControlName="bornDate" value="bornDate" />
+              <p
+                class="text-error"
+                *ngIf="form.get('bornDate')?.invalid && form.get('bornDate')?.touched"
+              ></p>
+            </div>
+
+            <div class="field">
+              <label class="label" for="country">País de residencia</label>
+              <select class="select" formControlName="country" value="country">
+                <option value="">Selecciona tu país</option>
+                <option>Ecuador</option>
+                <option>Perú</option>
+                <option>México</option>
+                <option>Colombia</option>
+                <option>Argentina</option>
+                <option>Uruguay</option>
+                <option>Chile</option>
+              </select>
+              <p
+                class="text-error"
+                *ngIf="form.get('country')?.invalid && form.get('country')?.touched"
+              >
+                Campo requerido
+              </p>
+            </div>
+
+            <div class="field radio-field">
+              <div class="label">Sexo</div>
+              <div class="radio-group">
+                <label class="radio-item"
+                  ><input class="sr-only" type="radio" formControlName="gender" value="male" />
+                  <span>Masculino</span></label
+                >
+                <label class="radio-item"
+                  ><input class="sr-only" type="radio" formControlName="gender" value="female" />
+                  <span>Femenino</span></label
+                >
+                <label class="radio-item"
+                  ><input class="sr-only" type="radio" formControlName="gender" value="other" />
+                  <span>Otro</span></label
+                >
+              </div>
+              <p
+                class="text-error"
+                *ngIf="form.get('gender')?.invalid && form.get('gender')?.touched"
+              >
+                Campo requerido
+              </p>
+            </div>
+
+            <div class="field full">
+              <label class="label" for="bio">Biografía</label>
+              <textarea class="textarea" formControlName="bio" value="bio"></textarea>
+              <div class="char-count">{{ this.form.get('bio')?.value.length }}/1000</div>
+              <p class="text-error" *ngIf="form.get('bio')?.invalid && form.get('bio')?.touched">
+                Campo requerido
+              </p>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <label class="checkbox">
+              <input type="checkbox" formControlName="terms" value="terms" />
+              <span class="checkbox-label"
+                >Acepto los Términos y Condiciones y la Política de Privacidad.</span
+              >
+            </label>
+            <re-captcha formControlName="recaptcha"></re-captcha>
+            <button
+              type="submit"
+              [disabled]="form.invalid"
+              class="btn btn-submit"
+              (click)="save($event)"
+            >
+              Enviar Formulario
+            </button>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+</div>
